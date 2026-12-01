@@ -61,3 +61,5 @@
 - シナリオの説明文は `python tools/scen.py build`（Shift_JIS に変換して `witpae_ja\SCEN\` に書く）
 
 `translation/surnames.tsv` はゲームには置きません（人物の表を作るための資料です）。
+
+ゲームが途中で補充する人物（`阿部 C.` のような名前）の表 `translation/names/generated.tsv` は、姓の訳から作ります。手で直さず、姓の訳を直して `surname-import` を実行してください（補充の人物だけの姓は、`work/names/surnames.tsv` の `examples` が「(補充)」になっています）。

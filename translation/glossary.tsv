@@ -3,6 +3,8 @@ Allied	連合軍
 Allies	連合軍
 Japanese	日本軍	国を指す場合は「日本」
 Task Force	任務部隊	略号 TF はそのまま
+meet (TF)	合流	TF 同士が落ち合うこと。「会合」は使わない。join（編入）と重なるときは join を「編入」
+Air Transport (TF の任務)	航空機輸送	航空機を運ぶ TF。航空機で兵や物資を運ぶ話（AIR TRANSPORT PHASE、Air transport skill など）は「航空輸送」「空輸」
 TF	TF
 Air Group	航空隊
 Air Unit	航空隊

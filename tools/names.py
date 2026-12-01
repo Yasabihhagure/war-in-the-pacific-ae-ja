@@ -20,6 +20,7 @@
   python tools/names.py surname-export     # 編集用の姓の表 work/names/surnames.tsv (英語つき) を作る
   python tools/names.py surname-import     # 編集用の姓の表を translation/surnames.tsv に書き戻し、人名を組み立て直す
   python tools/names.py aliases            # 末尾に空白のある名前の訳を、空白なしの形のキーにも入れる (訳を足したあとに実行)
+  python tools/names.py pool               # 補充の人物の名前 (exe の姓の一覧 + 頭文字) の訳を generated.tsv に作る (persons でも作る)
 """
 import glob
 import os
@@ -57,6 +58,7 @@ UNIT_RE = re.compile(
 
 SLOT = 20
 NAME_RE = re.compile(rb"[A-Za-z0-9'\"(.][\x20-\x7e]*")
+FULL_RE = re.compile(rb"[A-Z0-9][A-Za-z0-9 .,'()&/-]{19}")
 
 
 def names_in(path):
@@ -69,6 +71,10 @@ def names_in(path):
         z = s.find(b"\0")
         if z > 0 and NAME_RE.fullmatch(s[:z]) and not s[z:].strip(b"\0"):
             out.append(s[:z])
+            gap = 0
+        elif z < 0 and FULL_RE.fullmatch(s) and re.search(rb"[a-z]{3}", s) and not re.search(rb"(.)\1\1", s):
+            # 20 バイトちょうどで \0 のない名前 (Takeshita, Yoshiharu など)。ごみを拾わないよう条件を絞る
+            out.append(s)
             gap = 0
         else:
             gap += 1
@@ -456,6 +462,11 @@ def surname_export():
             if len(ex) < 3:
                 ex = ex + [r[ie]]
             info[s] = (c + 1, ex)
+    # 補充の人物の姓 (exe の一覧)。データにない姓は件数 0、例は「(補充)」
+    for b in pool_surnames():
+        s = b.decode("latin-1")
+        if s not in info:
+            info[s] = (0, ["(補充)"])
     os.makedirs(WORK, exist_ok=True)
     with open(SURNAME_SHEET, "w", encoding="utf-8", newline="\n") as f:
         f.write("key\tsurname\tja\tmemo\tcount\texamples\n")
@@ -515,6 +526,55 @@ def compose_persons():
         write_work(kind, head, rows)
         print("%s: %d names from surnames" % (kind, n))
     do_import()
+    compose_pool()
+
+
+# ---------------------------------------------------------------- 補充の人物
+# ゲームは途中で補充する指揮官などの名前を、exe の中の姓の一覧 (国ごと) から「姓 + 空白 + 頭文字 + .」
+# (例 "Abe C.") の形で作る。シナリオのデータにはないので、姓の訳から全部の頭文字の形を作って
+# translation/names/generated.tsv に入れる (DLL もサポートツールも names\*.tsv を全部読むので、そのまま引ける)。
+EXE = os.path.join(sheet.GAME, "War in the Pacific Admiral Edition.exe")
+GENERATED = os.path.join(PUB, "generated.tsv")
+
+
+def pool_surnames():
+    """exe の中の姓の一覧 (重なりを除き、出てくる順)。"Walker%2464@" のような後ろの番号は落とす"""
+    d = open(EXE, "rb").read()
+    a = d.find(b"Repairing\0", 0x43a000)
+    b = d.find(b"External\0", a)
+    if a < 0 or b < 0:
+        raise SystemExit("exe の中に姓の一覧が見つからない (版の違う exe?)")
+    out = []
+    for s in d[a + len(b"Repairing\0"):b].split(b"\0"):
+        s = re.sub(rb"%\d+@$", b"", s)
+        if s and s not in out:
+            out.append(s)
+    return out
+
+
+def compose_pool():
+    """姓の訳から補充の人物の名前 (姓 + 頭文字 A〜Z) の訳を作り、generated.tsv に書く。
+    leaders / pilots の表にすでにある名前は入れない (そちらの訳を使う)"""
+    sur = read_surnames()
+    have = set(read_pub("leaders")) | set(read_pub("pilots"))
+    rows, miss = {}, []
+    for s in pool_surnames():
+        ja = sur.get(sheet.key_of(s), ("", ""))[0]
+        if not ja:
+            miss.append(s.decode("latin-1"))
+            continue
+        for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+            k = sheet.key_of(s + b" " + c.encode() + b".")
+            if k in have:
+                continue
+            full = "%s %s." % (ja, c)
+            rows[k] = full if len(full.encode("cp932")) <= 19 else ja
+    with open(GENERATED, "w", encoding="utf-8", newline="\n") as f:
+        f.write("# 補充の人物 (ゲームが途中で作る「姓 頭文字.」の名前) の対訳。key\\t日本語\\tメモ。"
+                "tools/names.py pool で姓の訳から作る (手で直さない)\n")
+        for k in sorted(rows):
+            f.write("%s\t%s\t補充\n" % (k, rows[k]))
+    print("generated: %d names (surnames without translation: %d %s)" % (len(rows), len(miss), " ".join(miss[:20])))
 
 
 ALIAS_MEMO = "別名: 末尾の空白なし"
@@ -582,6 +642,8 @@ def main():
         surname_import()
     elif cmd == "aliases":
         add_trim_aliases()
+    elif cmd == "pool":
+        compose_pool()
     else:
         print(__doc__)
 

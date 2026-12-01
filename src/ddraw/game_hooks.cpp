@@ -465,8 +465,11 @@ bool IsFileFormat(const char* f) {
 // s の訳を引く。prec >= 0 なら、そのバイト数に収める (2バイト文字を途中で切らない)
 const char* LookupArg(const char* s, int prec) {
     size_t n = strnlen(s, 1024);
-    if (n == 0 || n >= 1024) return nullptr;
-    const std::string* t = LookupAt(s, (int)n);
+    if (n == 0) return nullptr;
+    const std::string* t = n < 1024 ? LookupAt(s, (int)n) : nullptr;
+    // 20 バイトの欄いっぱいで \0 のない名前 (Takeshita, Yoshiharu など) は %.20s で渡され、
+    // strnlen が隣の欄まで読んでしまう。全体で引けなければ、桁数までで引き直す
+    if (!t && prec > 0 && (int)n > prec) t = LookupAt(s, prec);
     if (!t) return nullptr;
     if (prec < 0 || (int)t->size() <= prec) return t->c_str();
     unsigned long long key = (unsigned long long)(uintptr_t)t * 1024 + (unsigned)prec;

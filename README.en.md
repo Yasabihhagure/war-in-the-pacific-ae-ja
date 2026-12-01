@@ -101,9 +101,10 @@ shortcut, if you created one).
   translated, to keep the map's appearance; place names in base
   information and reports are in Japanese.
 - Personal names are shown as translated surname + initials
-  (e.g. Nagumo C.). Most Japanese surname kanji are best-effort
-  guesses from the romanized spelling (692 entries marked as guesses
-  in the surname table).
+  (e.g. Nagumo C.), including the replacement leaders the game
+  creates during play (e.g. Abe C.). Most Japanese surname kanji are
+  best-effort guesses from the romanized spelling (865 entries marked
+  as guesses in the surname table, including some foreign readings).
 - A few translations are still unverified: 13 UI strings and 2 name
   entries are marked "to be confirmed" (mostly unclear usage or
   abbreviations). These will be checked in future versions.
