@@ -8,13 +8,15 @@ any game files.
 - Extract this zip into the game folder (where
   "War in the Pacific Admiral Edition.exe" is), then start the game.
 - Required game version: 1.8.11.26a (exe size 5,054,464 bytes).
-- Windowed mode is recommended: launch the exe with "-w -skipVideo".
+- Windowed mode is recommended: double-click "WITPAE Windowed.cmd"
+  (it starts the exe with "-w -skipVideo").
 - Files added: ddraw.dll (proxy DLL that draws Japanese text),
-  witpae_ja.ini (settings), witpae_ja\ (translations), this file.
+  witpae_ja.ini (settings), witpae_ja\ (translations),
+  WITPAE Windowed.cmd (launcher), this file.
   The DLL may be falsely flagged by security software; check the zip's
   SHA-256 against the release notes.
 - To uninstall: delete ddraw.dll, witpae_ja.ini, witpae_ja_log.txt,
-  witpae_ja_README.txt and the witpae_ja\ folder.
+  witpae_ja_README.txt, WITPAE Windowed.cmd and the witpae_ja\ folder.
 
 Full instructions: witpae_ja\README.en.md
 
@@ -24,8 +26,10 @@ Full instructions: witpae_ja\README.en.md
 - この zip を、ゲームのフォルダ（War in the Pacific Admiral Edition.exe が
   あるフォルダ）に展開して、ゲームを起動してください。
 - 対応する版: 1.8.11.26a（exe のサイズ 5,054,464 バイト）。
-- ウィンドウモード（exe に -w -skipVideo を付けて起動）がおすすめです。
+- ウィンドウモードがおすすめです。「WITPAE Windowed.cmd」をダブルクリック
+  すると、exe に -w -skipVideo を付けて起動します。
 - 取り外すときは、ddraw.dll、witpae_ja.ini、witpae_ja_log.txt、
-  witpae_ja_README.txt と witpae_ja\ フォルダを削除してください。
+  witpae_ja_README.txt、WITPAE Windowed.cmd と witpae_ja\ フォルダを
+  削除してください。
 
 詳しい説明: witpae_ja\README.md

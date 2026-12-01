@@ -42,7 +42,8 @@ Matrix Games の『[War in the Pacific: Admiral's Edition](https://www.matrixgam
    - `witpae_ja.ini`（設定）
    - `witpae_ja\`（訳文と、この説明書き）
    - `witpae_ja_README.txt`（英日の短い案内）
-4. いつもどおりゲームを起動する。
+   - `WITPAE Windowed.cmd`（ウィンドウモードで起動するバッチファイル）
+4. `WITPAE Windowed.cmd` をダブルクリックしてゲームを起動する（ウィンドウモード。フルスクリーンでよければ、いつもどおり exe から）。
 
 `ddraw.dll` は、ゲームの動作を差し替える DLL なので、セキュリティソフトに誤って検出されることがあります。検出されたときは、上の SHA-256 で配布物が本物であることを確かめてから、許可するか判断してください。
 
@@ -50,7 +51,7 @@ Matrix Games の『[War in the Pacific: Admiral's Edition](https://www.matrixgam
 
 フルスクリーンで Alt+Tab から戻ると、画面が乱れることがあります（このゲームにもともとある問題です）。ウィンドウモードで起動するのがおすすめです。
 
-- ゲームの exe のショートカットを作り、リンク先の末尾に ` -w -skipVideo` を付ける。
+- 同梱の `WITPAE Windowed.cmd` で起動する（中身は exe に ` -w -skipVideo` を付けて起動するだけ。起動の一瞬、黒い画面が出ます）。デスクトップから起動したいときは、このファイルのショートカットを作るか、下の手順で exe のショートカットを作ってください。
 - `-w` はウィンドウモード、`-skipVideo` は起動時の動画を飛ばす（ウィンドウを拡大していると動画が黒く映るため）。
 - ウィンドウモードでは、DLL がウィンドウを画面に収まる大きさまで拡大します（`witpae_ja.ini` の `[Display]`）。
 
@@ -80,6 +81,7 @@ $s.Save()
 - `witpae_ja_log.txt`
 - `witpae_ja_README.txt`
 - `witpae_ja\` フォルダ
+- `WITPAE Windowed.cmd`
 - 作った場合は、ウィンドウモードのショートカット（`WITPAE Windowed.lnk` など）
 
 ## 設定（`witpae_ja.ini`）

@@ -48,15 +48,22 @@ An unofficial, fan-made Japanese localization for Matrix Games'
    please check the hash before deciding to allow it.
 3. Extract the zip into the game folder (where the exe is).
    This places `ddraw.dll`, `witpae_ja.ini`, `witpae_ja_README.txt`
-   (a short bilingual note), and the `witpae_ja\` folder (translations
-   and this README).
-4. Launch the game as usual. Windowed mode is recommended (see below).
+   (a short bilingual note), `WITPAE Windowed.cmd` (a launcher for
+   windowed mode), and the `witpae_ja\` folder (translations and this
+   README).
+4. Double-click `WITPAE Windowed.cmd` to start the game in windowed
+   mode (recommended, see below), or start the exe as usual for
+   fullscreen.
 
 ### Recommended: windowed mode
 
 Returning from Alt+Tab in fullscreen can corrupt the display (an issue
 of the original game). Launching in windowed mode avoids it.
 
+- The bundled `WITPAE Windowed.cmd` simply starts the exe with
+  `-w -skipVideo` (a console window flashes briefly). To start from the
+  desktop, make a shortcut to this file, or create a shortcut to the
+  exe as described below.
 - `-w` starts the game in windowed mode; `-skipVideo` skips the intro
   video (it shows black when the window is enlarged).
 - In windowed mode, the DLL enlarges the window to fit your screen
@@ -86,7 +93,7 @@ $s.Save()
 ## Uninstall
 
 Delete `ddraw.dll`, `witpae_ja.ini`, `witpae_ja_log.txt`,
-`witpae_ja_README.txt`, and the
+`witpae_ja_README.txt`, `WITPAE Windowed.cmd`, and the
 `witpae_ja\` folder from the game folder (and the windowed-mode
 shortcut, if you created one).
 

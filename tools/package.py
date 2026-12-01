@@ -9,6 +9,7 @@
   witpae_ja/SCEN/*.txt      シナリオ説明の訳 (CP932。tools/scen.py build で作る)
   witpae_ja/README.md, README.en.md, LICENSE
   witpae_ja_README.txt      英日の短い案内 (メモ帳で読めるよう UTF-8 BOM・CRLF にして入れる)
+  WITPAE Windowed.cmd       ウィンドウモードで起動するバッチファイル (CRLF にして入れる)
 
 原作のファイルは含めない。シナリオ説明の書き出しには、手元のゲームの SCEN フォルダ (どのファイル名に訳を置くか) を使う。
 
@@ -53,9 +54,12 @@ def main():
             with open(os.path.join(ROOT, "witpae_ja_README.txt"), encoding="utf-8") as f:
                 note = f.read().replace("\r\n", "\n").replace("\n", "\r\n")
             z.writestr("witpae_ja_README.txt", note.encode("utf-8-sig"))
+            with open(os.path.join(ROOT, "WITPAE Windowed.cmd"), encoding="ascii") as f:
+                cmd = f.read().replace("\r\n", "\n").replace("\n", "\r\n")
+            z.writestr("WITPAE Windowed.cmd", cmd.encode("ascii"))
             for src, arc in files:
                 z.write(src, arc)
-    print("%s: %d files, %d bytes" % (out, len(files) + 1, os.path.getsize(out)))
+    print("%s: %d files, %d bytes" % (out, len(files) + 2, os.path.getsize(out)))
 
 
 if __name__ == "__main__":
